@@ -6,97 +6,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>My Family | Personal Website</title>
+    <title>My Family | Nuha Alyssa</title>
 
     <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="popup.css">
-
+    <link rel="stylesheet" href="popup.css">
 </head>
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
+<body class="family-page">
 
-    function updateClock() {
+    <!-- GLASS HEADER -->
+    <header class="site-header">
 
-        const now = new Date();
+        <div class="site-brand">
+            <h1>NUHA ALYSSA</h1>
+            <p>MY PERSONAL SPACE</p>
+        </div>
 
-        const clock = document.getElementById("digital-clock");
-        const date = document.getElementById("digital-date");
+        <!-- DIGITAL CLOCK -->
+        <div class="clock-box">
+            <div id="digital-clock">00:00:00 AM</div>
+            <div id="digital-date">Loading date...</div>
+        </div>
 
-        if (!clock || !date) {
-            console.error("Clock element not found!");
-            return;
-        }
-
-        clock.textContent = now.toLocaleTimeString("en-US", {
-            timeZone: "Asia/Kuala_Lumpur",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: true
-        });
-
-        date.textContent = now.toLocaleDateString("en-GB", {
-            timeZone: "Asia/Kuala_Lumpur",
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-        });
-    }
-
-    updateClock();
-    setInterval(updateClock, 1000);
-
-});
-</script>
-
-</body>
-</html>
-
-<body>
-
-    <!-- HEADER -->
-    <header>
-        <h1>NUHA ALYSSA</h1>
-        <p>MY PERSONAL SPACE</p>
     </header>
 
-   
-<!-- GLASS HEADER -->
-<header class="site-header">
+    <!-- NAVIGATION -->
+    <div class="nav-container">
+        <nav class="navbar">
 
-    <div class="site-brand">
-        <h1>NUHA ALYSSA</h1>
-        <p>MY PERSONAL SPACE</p>
+            <a href="index.html">Home</a>
+            <a href="biodata.html">Biodata</a>
+            <a href="education.html">Education</a>
+            <a href="experience.html">Experience</a>
+            <a href="family.html" class="active">Family</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+
+        </nav>
     </div>
 
-    <!-- DIGITAL CLOCK -->
-    <div class="clock-box">
-        <div id="digital-clock">00:00:00 AM</div>
-        <div id="digital-date">Loading date...</div>
-    </div>
 
-</header>
-
-<!-- NAVIGATION -->
-<div class="nav-container">
-    <nav class="navbar">
-
-        <a href="index.html">Home</a>
-        <a href="biodata.html">Biodata</a>
-        <a href="education.html">Education</a>
-        <a href="experience.html">Experience</a>
-        <a href="family.html">Family</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="contact.html">Contact</a>
-
-    </nav>
-</div>
-
-    </nav>
-
-    <!-- FAMILY INTRODUCTION -->
+    <!-- FAMILY HERO -->
     <section class="family-hero">
 
         <p class="family-label">THE PEOPLE I CALL HOME</p>
@@ -111,12 +61,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     </section>
 
+
     <!-- FAMILY INTRODUCTION -->
     <section class="family-about">
 
         <div class="family-about-text">
 
-            <span class="small-heading">A LITTLE ABOUT THEM</span>
+            <span class="small-heading">
+                A LITTLE ABOUT THEM
+            </span>
 
             <h2>My Biggest Blessing</h2>
 
@@ -135,83 +88,117 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
 
         <div class="family-about-image">
-            <img src="family.jpg" alt="My Family">
-        </div>
 
-    </section>
-
-    <!-- FAMILY MEMBERS -->
-    <section class="family-members">
-
-        <span class="small-heading">MY WORLD</span>
-
-        <h2>Meet My Family</h2>
-
-        <p class="family-subtitle">
-            The special people who make my life meaningful.
-        </p>
-
-        <div class="family-card-container">
-
-            <div class="family-card">
-                <img src="father.jpg" alt="Father">
-                <h3>My Father</h3>
-                <p>A wonderful person who guides and supports me.</p>
-            </div>
-
-            <div class="family-card">
-                <img src="mother.jpg" alt="Mother">
-                <h3>My Mother</h3>
-                <p>A loving soul who fills our home with warmth.</p>
-            </div>
-
-            <div class="family-card">
-                <img src="siblings.jpg" alt="Siblings">
-                <h3>My Siblings</h3>
-                <p>My companions in creating unforgettable memories.</p>
-            </div>
+           <img src="images/family.jpg" alt="My Family">
 
         </div>
 
     </section>
+
 
     <!-- FAMILY MEMORIES -->
     <section class="family-memories">
 
-        <span class="small-heading">PRECIOUS MOMENTS</span>
+        <span class="small-heading">
+            PRECIOUS MOMENTS
+        </span>
 
         <h2>Memories Together</h2>
 
-        <p>
-            Every picture tells a story, and every moment
-            becomes a memory worth keeping.
+        <p class="family-subtitle">
+            Little moments, beautiful memories and endless love.
         </p>
 
+
+        <!-- FAMILY PHOTO GALLERY -->
         <div class="family-gallery">
 
-            <img src="memory1.jpg" alt="Family Memory 1">
-            <img src="memory2.jpg" alt="Family Memory 2">
-            <img src="memory3.jpg" alt="Family Memory 3">
+            <div class="family-photo">
+                <img src="images/memory1.jpg" alt="Family Memory 1">
+            </div>
+
+            <div class="family-photo">
+                <img src="images/memory2.jpg" alt="Family Memory 2">
+            </div>
+
+            <div class="family-photo">
+                <img src="images/memory4.jpg" alt="Family Memory 4">
+            </div>
+
 
         </div>
 
     </section>
 
+
     <!-- FAMILY QUOTE -->
     <section class="family-quote">
 
-        <h2>"Together is our favourite place to be."</h2>
+        <p class="small-heading">
+            FOREVER GRATEFUL
+        </p>
 
-        <p>Forever grateful for my family.</p>
+        <h2>
+            "Together is our favourite place to be."
+        </h2>
+
+        <p>
+            No matter where life takes me,
+            family will always be home.
+        </p>
 
     </section>
+
 
     <!-- FOOTER -->
     <footer>
         <p>© 2026 Nuha Alyssa | Personal Website</p>
     </footer>
 
+
+    <!-- DIGITAL CLOCK SCRIPT -->
+    <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        function updateClock() {
+
+            const now = new Date();
+
+            const clock = document.getElementById("digital-clock");
+            const date = document.getElementById("digital-date");
+
+            if (!clock || !date) return;
+
+            clock.textContent = now.toLocaleTimeString("en-US", {
+                timeZone: "Asia/Kuala_Lumpur",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            });
+
+            date.textContent = now.toLocaleDateString("en-GB", {
+                timeZone: "Asia/Kuala_Lumpur",
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+
+    });
+
+    </script>
+
+
+    <!-- OTHER SCRIPTS -->
+    <script src="popup.js"></script>
+    <script src="music-player.js"></script>
+
 </body>
-<script src="popup.js"></script>
-<script src="music-player.js"></script>
 </html>

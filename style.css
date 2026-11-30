@@ -3020,3 +3020,49 @@ footer {
     }
 
 }
+
+
+/* =====================================
+   SOFT BOTANICAL - GLOBAL BACKGROUND
+===================================== */
+
+body,
+body.experience-page,
+body.gallery-page {
+    background-image:
+        linear-gradient(
+            rgba(250, 246, 239, 0.30),
+            rgba(250, 246, 239, 0.30)
+        ),
+        url("images/botanical.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #f5eee5;
+}
+
+/* Keep gallery background transparent */
+.gallery-page {
+    background-color: transparent;
+}
+
+/* Mobile background adjustment */
+@media screen and (max-width: 600px) {
+    body,
+    body.experience-page,
+    body.gallery-page {
+        background-attachment: scroll;
+        background-position: center;
+    }
+}
+
+.family-memories .memory-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 15px;
+    background: #f3eee8;
+}
