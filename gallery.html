@@ -6,16 +6,93 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Gallery | Nuha Alyssa</title>
+    <title>My Gallery | Nuha Alyssa</title>
 
     <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="popup.css">
+
+    <style>
+
+/* =====================================
+   VIDEO MEMORIES SECTION
+===================================== */
+
+.video-memories {
+    max-width: 850px;
+    margin: 90px auto 70px;
+    padding: 20px;
+    text-align: center;
+}
+
+.video-intro {
+    margin-bottom: 35px;
+}
+
+.video-intro h2 {
+    font-size: 32px;
+    color: #6b5140;
+    margin: 12px 0;
+}
+
+.video-intro p {
+    color: #806e60;
+    line-height: 1.8;
+}
+
+.video-card {
+    padding: 15px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 10px 30px rgba(90, 65, 45, 0.10);
+}
+
+.video-card video {
+    width: 100%;
+    display: block;
+    border-radius: 15px;
+    max-height: 500px;
+    background: #000;
+}
+
+.video-card-info {
+    text-align: left;
+    padding: 18px 10px 8px;
+}
+
+.video-card-info span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #a18a76;
+}
+
+.video-card-info h3 {
+    color: #6b5140;
+    font-size: 20px;
+    margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+
+    .video-memories {
+        margin: 50px auto;
+        padding: 15px;
+    }
+
+    .video-intro h2 {
+        font-size: 26px;
+    }
+
+}
+
+    </style>
 
 </head>
 
 <body class="gallery-page">
 
-    <!-- GLASS HEADER -->
+    <!-- HEADER -->
     <header class="site-header">
 
         <div class="site-brand">
@@ -23,229 +100,146 @@
             <p>MY PERSONAL SPACE</p>
         </div>
 
-        <!-- DIGITAL CLOCK -->
         <div class="clock-box">
-            <div id="digital-clock">Loading...</div>
-            <div id="digital-date">Loading...</div>
+            <div id="digital-clock">00:00:00</div>
+            <div id="digital-date">Loading date...</div>
         </div>
 
     </header>
 
 
-    <!-- GLASS NAVIGATION -->
-    <div class="nav-container">
+    <!-- NAVIGATION -->
+    <nav class="nav-container">
 
-        <nav class="navbar">
+        <div class="navbar">
 
             <a href="index.html">Home</a>
-
             <a href="biodata.html">Biodata</a>
-
             <a href="education.html">Education</a>
-
             <a href="experience.html">Experience</a>
-
             <a href="family.html">Family</a>
-
             <a href="gallery.html" class="active">Gallery</a>
-
             <a href="contact.html">Contact</a>
-
-        </nav>
-
-    </div>
-
-
-    <!-- GALLERY INTRODUCTION -->
-    <section class="gallery-intro">
-
-        <span class="gallery-label">
-            MY PHOTO COLLECTION
-        </span>
-
-        <h1>
-            A Collection of <em>Memories.</em>
-        </h1>
-
-        <p>
-            Little moments, meaningful memories.
-            A collection of photographs that capture
-            the beautiful moments of my journey.
-        </p>
-
-        <div class="gallery-line"></div>
-
-    </section>
-
-
-    <!-- PHOTO GALLERY -->
-    <main class="gallery-container">
-
-        <div class="gallery-grid">
-
-            <!-- PHOTO 01 -->
-            <figure class="gallery-item item-1">
-                <img src="images/photo1.jpg" alt="Personal photograph">
-                <figcaption>
-                    <span>01</span>
-                    A Little About Me
-                </figcaption>
-            </figure>
-
-            <!-- PHOTO 02 -->
-            <figure class="gallery-item item-2">
-                <img src="images/photo2.jpg" alt="Personal memory">
-                <figcaption>
-                    <span>02</span>
-                    Beautiful Moments
-                </figcaption>
-            </figure>
-
-            <!-- PHOTO 03 -->
-            <figure class="gallery-item item-3">
-                <img src="images/photo3.jpg" alt="Academic memory">
-                <figcaption>
-                    <span>03</span>
-                    My Academic Journey
-                </figcaption>
-            </figure>
-
-            <!-- PHOTO 04 -->
-            <figure class="gallery-item item-4">
-                <img src="images/photo4.jpg" alt="University life">
-                <figcaption>
-                    <span>04</span>
-                    University Life
-                </figcaption>
-            </figure>
-
-            <!-- PHOTO 05 -->
-            <figure class="gallery-item item-5">
-                <img src="images/photo5.jpg" alt="Friends memory">
-                <figcaption>
-                    <span>05</span>
-                    Good Times Together
-                </figcaption>
-            </figure>
-
-            <!-- PHOTO 06 -->
-            <figure class="gallery-item item-6">
-                <img src="images/photo6.jpg" alt="Special occasion">
-                <figcaption>
-                    <span>06</span>
-                    Special Occasions
-                </figcaption>
-            </figure>
-
-            <!-- PHOTO 07 -->
-            <figure class="gallery-item item-7">
-                <img src="images/photo7.jpg" alt="Event memory">
-                <figcaption>
-                    <span>07</span>
-                    Event Highlights
-                </figcaption>
-            </figure>
-
-            <!-- PHOTO 08 -->
-            <figure class="gallery-item item-8">
-                <img src="images/photo8.jpg" alt="Activities">
-                <figcaption>
-                    <span>08</span>
-                    Moments to Remember
-                </figcaption>
-            </figure>
-
-            <!-- PHOTO 09 -->
-            <figure class="gallery-item item-9">
-                <img src="images/photo9.jpg" alt="Personal experience">
-                <figcaption>
-                    <span>09</span>
-                    Little Adventures
-                </figcaption>
-            </figure>
-
-            <!-- PHOTO 10 -->
-            <figure class="gallery-item item-10">
-                <img src="images/photo10.jpg" alt="Memorable day">
-                <figcaption>
-                    <span>10</span>
-                    A Memorable Day
-                </figcaption>
-            </figure>
-
-            <!-- PHOTO 11 -->
-            <figure class="gallery-item item-11">
-                <img src="images/photo11.jpg" alt="Friends and memories">
-                <figcaption>
-                    <span>11</span>
-                    My Favourite People
-                </figcaption>
-            </figure>
-
-            <!-- PHOTO 12 -->
-            <figure class="gallery-item item-12">
-                <img src="images/photo12.jpg" alt="Personal collection">
-                <figcaption>
-                    <span>12</span>
-                    Precious Memories
-                </figcaption>
-            </figure>
-
-            <!-- PHOTO 13 -->
-            <figure class="gallery-item item-13">
-                <img src="images/photo13.jpg" alt="Activity photograph">
-                <figcaption>
-                    <span>13</span>
-                    Experiences
-                </figcaption>
-            </figure>
-
-            <!-- PHOTO 14 -->
-            <figure class="gallery-item item-14">
-                <img src="images/photo14.jpg" alt="Special memory">
-                <figcaption>
-                    <span>14</span>
-                    Moments of Joy
-                </figcaption>
-            </figure>
-
-            <!-- PHOTO 15 -->
-            <figure class="gallery-item item-15">
-                <img src="images/photo15.jpg" alt="Personal moment">
-                <figcaption>
-                    <span>15</span>
-                    Everyday Stories
-                </figcaption>
-            </figure>
-
-            <!-- PHOTO 16 -->
-            <figure class="gallery-item item-16">
-                <img src="images/photo16.jpg" alt="Favourite memory">
-                <figcaption>
-                    <span>16</span>
-                    Unforgettable Moments
-                </figcaption>
-            </figure>
-
-            <!-- PHOTO 17 -->
-            <figure class="gallery-item item-17">
-                <img src="images/photo17.jpg" alt="Life journey">
-                <figcaption>
-                    <span>17</span>
-                    My Little Journey
-                </figcaption>
-            </figure>
-
-            <!-- PHOTO 18 -->
-            <figure class="gallery-item item-18">
-                <img src="images/photo18.jpg" alt="Memories collection">
-                <figcaption>
-                    <span>18</span>
-                    More Memories to Come
-                </figcaption>
-            </figure>
-
+            
         </div>
+
+    </nav>
+
+
+    <!-- GALLERY MAIN -->
+    <main class="vertical-gallery">
+
+        <!-- INTRODUCTION -->
+        <section class="gallery-intro">
+
+            <p class="gallery-label">MY COLLECTION</p>
+
+            <h1 class="gallery-title">
+                A Collection of Memories
+            </h1>
+
+            <p class="gallery-description">
+                A collection of special moments, beautiful memories
+                and meaningful experiences that capture different
+                chapters of my life. Each picture tells a story
+                that I will always treasure and remember.
+            </p>
+
+            <div class="gallery-line"></div>
+
+        </section>
+
+
+        <!-- VERTICAL MEMORY SLIDER -->
+        <section class="vertical-card-section">
+
+            <div class="vertical-card-window" id="cardWindow">
+
+                <div class="vertical-card-track" id="cardTrack">
+
+                    <!-- Cards generated by JavaScript -->
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTROLS -->
+            <div class="vertical-card-controls">
+
+                <button type="button" id="prevCard"
+                    aria-label="Previous memory">
+                    &#8593;
+                </button>
+
+                <div class="card-counter">
+
+                    <span id="currentCard">01</span>
+
+                    <span class="counter-line"></span>
+
+                    <span>18</span>
+
+                </div>
+
+                <button type="button" id="nextCard"
+                    aria-label="Next memory">
+                    &#8595;
+                </button>
+
+            </div>
+
+
+            <p class="card-hint">
+                A little journey through my memories ♡
+            </p>
+
+        </section>
+
+
+        <!-- VIDEO MEMORIES -->
+        <section class="video-memories">
+
+            <div class="video-intro">
+
+                <p class="gallery-label">MORE THAN PICTURES</p>
+
+                <h2>Video Memories</h2>
+
+                <p>
+                    Some moments are even more special when they
+                    come to life. A little collection of videos
+                    worth remembering.
+                </p>
+
+                <div class="gallery-line"></div>
+
+            </div>
+
+
+            <!-- VIDEO CARD -->
+            <div class="video-card">
+
+                <video controls preload="metadata">
+
+                    <source src="video/memory1.mp4"
+                        type="video/mp4">
+
+                    Your browser does not support video playback.
+
+                </video>
+
+                <div class="video-card-info">
+
+                    <span>VIDEO MEMORY 01</span>
+
+                    <h3>Moments in Motion ♡</h3>
+
+                </div>
+
+            </div>
+
+        </section>
 
     </main>
 
@@ -253,27 +247,24 @@
     <!-- FOOTER -->
     <footer class="gallery-footer">
 
-        <p>© 2026 NUHA ALYSSA | MY PERSONAL SPACE</p>
+        <p>
+            © 2026 Nuha Alyssa | IMD318 Personal Website
+        </p>
 
-        <span>Made with love and memories.</span>
+        <p>Made with love ♡</p>
 
     </footer>
 
 
-    <!-- DIGITAL CLOCK SCRIPT -->
+    <!-- DIGITAL CLOCK -->
     <script>
 
-        document.addEventListener("DOMContentLoaded", function () {
+        function updateClock() {
 
-            function updateClock() {
+            const now = new Date();
 
-                const now = new Date();
-
-                const clock = document.getElementById("digital-clock");
-
-                const date = document.getElementById("digital-date");
-
-                clock.textContent = now.toLocaleTimeString("en-US", {
+            document.getElementById("digital-clock").textContent =
+                now.toLocaleTimeString("en-US", {
                     timeZone: "Asia/Kuala_Lumpur",
                     hour: "2-digit",
                     minute: "2-digit",
@@ -281,7 +272,8 @@
                     hour12: true
                 });
 
-                date.textContent = now.toLocaleDateString("en-GB", {
+            document.getElementById("digital-date").textContent =
+                now.toLocaleDateString("en-MY", {
                     timeZone: "Asia/Kuala_Lumpur",
                     weekday: "long",
                     day: "numeric",
@@ -289,17 +281,220 @@
                     year: "numeric"
                 });
 
-            }
+        }
 
-            updateClock();
+        updateClock();
 
-            setInterval(updateClock, 1000);
-
-        });
+        setInterval(updateClock, 1000);
 
     </script>
 
+
+    <!-- GALLERY CARD SLIDER -->
+    <script>
+
+        const memories = [
+
+            "A Little About Me",
+            "Beautiful Moments",
+            "My Academic Journey",
+            "University Life",
+            "Good Times Together",
+            "Special Occasions",
+            "Event Highlights",
+            "Moments to Remember",
+            "Little Adventures",
+            "A Memorable Day",
+            "My Favourite People",
+            "Precious Memories",
+            "Experiences",
+            "Moments of Joy",
+            "Everyday Stories",
+            "Unforgettable Moments",
+            "My Little Journey",
+            "More Memories to Come"
+
+        ];
+
+
+        const track = document.getElementById("cardTrack");
+
+        const currentCard =
+            document.getElementById("currentCard");
+
+        const prevButton =
+            document.getElementById("prevCard");
+
+        const nextButton =
+            document.getElementById("nextCard");
+
+        const cardWindow =
+            document.getElementById("cardWindow");
+
+
+        let currentIndex = 0;
+        let autoSlide;
+
+
+        // CREATE GALLERY CARDS
+        memories.forEach((title, index) => {
+
+            const card = document.createElement("article");
+
+            card.className = "memory-card";
+
+            card.innerHTML = `
+                <div class="memory-image">
+
+                    <img
+                        src="images/photo${index + 1}.jpg"
+                        alt="Memory ${index + 1}"
+                    >
+
+                </div>
+
+                <div class="memory-card-info">
+
+                    <span>
+                        MEMORY ${String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    <h3>${title}</h3>
+
+                </div>
+            `;
+
+            track.appendChild(card);
+
+        });
+
+
+        const cards =
+            document.querySelectorAll(".memory-card");
+
+
+        // UPDATE SLIDER
+        function updateCard() {
+
+            if (!cards.length) return;
+
+            const cardHeight = cards[0].offsetHeight;
+
+            const gap = parseFloat(
+                getComputedStyle(track).gap
+            ) || 0;
+
+            track.style.transform =
+                `translateY(-${currentIndex * (cardHeight + gap)}px)`;
+
+            currentCard.textContent =
+                String(currentIndex + 1).padStart(2, "0");
+
+        }
+
+
+        // NEXT CARD
+        function nextMemory() {
+
+            currentIndex =
+                (currentIndex + 1) % cards.length;
+
+            updateCard();
+
+        }
+
+
+        // PREVIOUS CARD
+        function previousMemory() {
+
+            currentIndex =
+                (currentIndex - 1 + cards.length) % cards.length;
+
+            updateCard();
+
+        }
+
+
+        // AUTOMATIC SLIDE
+        function startAutoSlide() {
+
+            clearInterval(autoSlide);
+
+            autoSlide = setInterval(nextMemory, 4000);
+
+        }
+
+
+        function stopAutoSlide() {
+
+            clearInterval(autoSlide);
+
+        }
+
+
+        // BUTTON EVENTS
+        nextButton.addEventListener("click", () => {
+
+            nextMemory();
+
+            startAutoSlide();
+
+        });
+
+
+        prevButton.addEventListener("click", () => {
+
+            previousMemory();
+
+            startAutoSlide();
+
+        });
+
+
+        // PAUSE WHEN MOUSE HOVERS
+        cardWindow.addEventListener(
+            "mouseenter",
+            stopAutoSlide
+        );
+
+        cardWindow.addEventListener(
+            "mouseleave",
+            startAutoSlide
+        );
+
+
+        // STOP WHEN TAB IS NOT ACTIVE
+        document.addEventListener("visibilitychange", () => {
+
+            if (document.hidden) {
+
+                stopAutoSlide();
+
+            } else {
+
+                startAutoSlide();
+
+            }
+
+        });
+
+
+        // RESPONSIVE SLIDER
+        window.addEventListener("resize", updateCard);
+
+
+        // INITIALIZE
+        updateCard();
+
+        startAutoSlide();
+
+    </script>
+
+
+    <!-- OTHER WEBSITE SCRIPTS -->
+    <script src="popup.js"></script>
+
+    <script src="music-player.js"></script>
+
 </body>
-<script src="popup.js"></script>
-<script src="music-player.js"></script>
 </html>

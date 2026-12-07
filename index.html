@@ -8,13 +8,79 @@
 
     <title>Home | Nuha Alyssa</title>
 
-    <!-- CSS -->
+    <!-- CSS FILES -->
     <link rel="stylesheet" href="popup.css">
-<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
+
+   <section class="personal-map-section">
+
+    <map name="myPersonalMap">
+
+        <!-- Education -->
+        <area
+            shape="rect"
+            coords="286,212,477,266"
+            href="education.html"
+            alt="Education"
+            title="Education"
+        >
+
+        <!-- Experience -->
+        <area
+            shape="rect"
+            coords="1160,190,1345,245"
+            href="experience.html"
+            alt="Experience"
+            title="Experience"
+        >
+
+        <!-- Gallery -->
+        <area
+            shape="rect"
+            coords="298,504,468,552"
+            href="gallery.html"
+            alt="Gallery"
+            title="Gallery"
+        >
+
+        <!-- Contact -->
+        <area
+            shape="rect"
+            coords="1147,505,1307,555"
+            href="contact.html"
+            alt="Contact"
+            title="Contact"
+        >
+
+        <!-- About Me -->
+        <area
+            shape="rect"
+            coords="600,500,934,628"
+            href="biodata.html"
+            alt="About Me"
+            title="About Me"
+        >
+
+    </map>
+
+</section>
+
+</head>
 
 <body>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/image-map-resizer/1.0.10/js/imageMapResizer.min.js"></script>
+
+<script>
+    window.addEventListener("load", function () {
+        if (typeof imageMapResize === "function") {
+            imageMapResize();
+        }
+    });
+</script>
+
     <!-- GLASS HEADER -->
+
     <header class="site-header">
 
         <div class="site-brand">
@@ -23,6 +89,7 @@
         </div>
 
         <!-- DIGITAL CLOCK -->
+
         <div class="clock-box">
             <div id="digital-clock">Loading...</div>
             <div id="digital-date">Loading...</div>
@@ -32,6 +99,7 @@
 
 
     <!-- GLASS NAVIGATION -->
+
     <div class="nav-container">
 
         <nav class="navbar">
@@ -50,9 +118,14 @@
 
 
     <!-- HOME CONTENT -->
+
     <main class="main-content">
 
         <section class="glass-card home-card">
+
+            <h1 class="home-title">
+                A little space, a little about me.
+            </h1>
 
             <p class="small-heading">
                 WELCOME TO MY PERSONAL SPACE
@@ -71,6 +144,7 @@
             </a>
 
             <!-- POPUP BUTTON -->
+
             <button
                 class="popup-button"
                 data-popup-title="Nice to Meet You! 🤎"
@@ -85,13 +159,107 @@
     </main>
 
 
+    <!-- INTERACTIVE IMAGE MAP -->
+
+    <section class="interactive-map-section">
+
+        <div class="map-heading">
+
+            <p class="map-label">
+                DISCOVER MY WORLD
+            </p>
+
+            <h2>Explore My Journey ♡</h2>
+
+            <p>
+                Click on each section to discover more about me.
+            </p>
+
+        </div>
+
+
+        <div class="image-map-container">
+
+            <img
+                src="images/personal-map.png"
+                usemap="#myPersonalMap"
+                alt="Explore My Personal Journey"
+                class="personal-map"
+            >
+
+            <map name="myPersonalMap">
+
+                <!-- EDUCATION -->
+
+                <area
+                    shape="rect"
+                    coords="280,205,490,270"
+                    href="education.html"
+                    alt="Education"
+                    title="Explore My Education"
+                >
+
+                <!-- EXPERIENCE -->
+
+                <area
+                    shape="rect"
+                    coords="1160,185,1360,270"
+                    href="experience.html"
+                    alt="Experience"
+                    title="Explore My Experience"
+                >
+
+                <!-- GALLERY -->
+
+                <area
+                    shape="rect"
+                    coords="290,485,490,565"
+                    href="gallery.html"
+                    alt="Gallery"
+                    title="Explore My Gallery"
+                >
+
+                <!-- CONTACT -->
+
+                <area
+                    shape="rect"
+                    coords="1135,490,1330,570"
+                    href="contact.html"
+                    alt="Contact"
+                    title="Contact Me"
+                >
+
+                <!-- ABOUT ME -->
+
+                <area
+                    shape="rect"
+                    coords="590,490,950,640"
+                    href="biodata.html"
+                    alt="About Me"
+                    title="Get to Know Me"
+                >
+
+            </map>
+
+        </div>
+
+
+        <p class="map-note">
+            DREAM • LEARN • GROW • SHINE ♡
+        </p>
+
+    </section>
+
+
     <!-- FOOTER -->
+
     <footer>
         <p>PERSONAL WEBSITE · IMD318 · 2026</p>
     </footer>
 
 
     <!-- DIGITAL CLOCK JAVASCRIPT -->
+
     <script>
 
         document.addEventListener("DOMContentLoaded", function () {
@@ -106,16 +274,13 @@
 
                 const ampm = hours >= 12 ? "PM" : "AM";
 
-                // CONVERT TO 12-HOUR FORMAT
                 hours = hours % 12;
                 hours = hours === 0 ? 12 : hours;
 
-                // ADD ZERO
                 hours = String(hours).padStart(2, "0");
                 minutes = String(minutes).padStart(2, "0");
                 seconds = String(seconds).padStart(2, "0");
 
-                // UPDATE CLOCK
                 const clock = document.getElementById("digital-clock");
 
                 if (clock) {
@@ -123,11 +288,11 @@
                         hours + ":" + minutes + ":" + seconds + " " + ampm;
                 }
 
-                // UPDATE DATE
                 const date = document.getElementById("digital-date");
 
                 if (date) {
                     date.textContent = now.toLocaleDateString("en-MY", {
+                        timeZone: "Asia/Kuala_Lumpur",
                         weekday: "long",
                         day: "numeric",
                         month: "long",
@@ -137,10 +302,8 @@
 
             }
 
-            // RUN CLOCK IMMEDIATELY
             updateClock();
 
-            // UPDATE EVERY SECOND
             setInterval(updateClock, 1000);
 
         });
@@ -149,6 +312,7 @@
 
 
     <!-- OTHER JAVASCRIPT FILES -->
+
     <script src="popup.js"></script>
     <script src="music-player.js"></script>
 

@@ -3066,3 +3066,506 @@ body.gallery-page {
     border-radius: 15px;
     background: #f3eee8;
 }
+
+
+
+/* =====================================
+   GALLERY PAGE - VERTICAL MEMORY CARDS
+===================================== */
+
+.gallery-page {
+    color: #514236;
+    font-family: Georgia, serif;
+}
+
+/* MAIN */
+
+.gallery-page main.vertical-gallery {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 35px 20px 70px;
+    background: transparent;
+    border-radius: 0;
+}
+
+/* INTRODUCTION */
+
+.gallery-page .gallery-intro {
+    max-width: 750px;
+    margin: 0 auto 40px;
+    text-align: center;
+    background: transparent;
+}
+
+.gallery-page .gallery-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #a8896d;
+    margin-bottom: 15px;
+}
+
+.gallery-page .gallery-intro h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: normal;
+    color: #594635;
+    border: none;
+    margin: 15px 0;
+}
+
+.gallery-page .gallery-intro h2 em {
+    color: #ad8968;
+}
+
+.gallery-page .gallery-description {
+    max-width: 550px;
+    margin: auto;
+    color: #75685b;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.gallery-page .gallery-line {
+    width: 45px;
+    height: 1px;
+    background: #b79a7c;
+    margin: 30px auto;
+}
+
+
+/* CARD SECTION */
+
+.gallery-page .vertical-card-section {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+
+/* CARD WINDOW */
+
+.gallery-page .vertical-card-window {
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    border-radius: 22px;
+    position: relative;
+}
+
+
+/* CARD TRACK */
+
+.gallery-page .vertical-card-track {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+
+/* MEMORY CARD */
+
+.gallery-page .memory-card {
+    flex: 0 0 500px;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    border-radius: 22px;
+
+    background: rgba(255, 252, 247, 0.90);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    box-shadow: 0 12px 35px rgba(74, 55, 38, 0.13);
+
+    padding: 12px;
+}
+
+
+/* IMAGE */
+
+.gallery-page .memory-image {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #eee6da;
+}
+
+.gallery-page .memory-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+
+/* CARD INFORMATION */
+
+.gallery-page .memory-card-info {
+    height: 76px;
+    padding: 10px 15px 4px;
+    text-align: left;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.gallery-page .memory-card-info span {
+    color: #a18a70;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.gallery-page .memory-card-info h3 {
+    color: #5e4d3e;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: normal;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+
+/* CONTROLS */
+
+.gallery-page .vertical-card-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 24px;
+}
+
+.gallery-page .vertical-card-controls button {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(132, 108, 82, 0.3);
+
+    background: rgba(255, 252, 247, 0.85);
+
+    color: #705d49;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.gallery-page .vertical-card-controls button:hover {
+    background: #806c56;
+    color: white;
+    transform: translateY(-3px);
+}
+
+
+/* COUNTER */
+
+.gallery-page .card-counter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #8b7966;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.gallery-page .card-counter #currentCard {
+    color: #594737;
+    font-weight: bold;
+}
+
+.gallery-page .counter-line {
+    width: 35px;
+    height: 1px;
+    background: #b7a38c;
+}
+
+
+/* HINT */
+
+.gallery-page .card-hint {
+    margin-top: 17px;
+    color: #95816c;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+
+/* FOOTER */
+
+.gallery-page .gallery-footer {
+    text-align: center;
+    padding: 30px 15px;
+
+    background: #49372B;
+    color: #e5d5c3;
+
+    border-top: 1px solid #e4d9cb;
+}
+
+.gallery-page .gallery-footer p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 7px;
+}
+
+.gallery-page .gallery-footer p:last-child {
+    color: #c5aa90;
+}
+
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 600px) {
+
+    .gallery-page main.vertical-gallery {
+        padding: 25px 15px 50px;
+    }
+
+    .gallery-page .gallery-intro {
+        margin-bottom: 25px;
+    }
+
+    .gallery-page .gallery-description {
+        font-size: 13px;
+    }
+
+    .gallery-page .vertical-card-window {
+        height: 390px;
+        border-radius: 17px;
+    }
+
+    .gallery-page .vertical-card-track {
+        gap: 15px;
+    }
+
+    .gallery-page .memory-card {
+        flex-basis: 390px;
+        height: 390px;
+        border-radius: 17px;
+        padding: 9px;
+    }
+
+    .gallery-page .memory-image {
+        height: 300px;
+    }
+
+    .gallery-page .memory-card-info {
+        height: 72px;
+        padding-left: 10px;
+    }
+
+    .gallery-page .memory-card-info h3 {
+        font-size: 16px;
+    }
+
+    .gallery-page .vertical-card-controls {
+        margin-top: 18px;
+        gap: 20px;
+    }
+
+    .gallery-page .vertical-card-controls button {
+        width: 38px;
+        height: 38px;
+    }
+
+}
+
+/* Gallery Title Animation */
+.gallery-title {
+    animation: titleReveal 1.2s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Home Rotating Text Animation */
+.home-title {
+    display: inline-block;
+    animation: rotateTitle 3s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes rotateTitle {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(3deg);
+    }
+
+    50% {
+        transform: rotate(0deg);
+    }
+
+    75% {
+        transform: rotate(-3deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+
+/* INTERACTIVE IMAGE MAP */
+
+.interactive-map-section {
+    width: 95%;
+    max-width: 1250px;
+    margin: 50px auto;
+    padding: 30px 20px;
+    text-align: center;
+
+    background: rgba(255, 250, 244, 0.65);
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 25px;
+
+    box-shadow: 0 8px 25px rgba(90, 60, 40, 0.08);
+}
+
+/* HEADING */
+
+.map-heading {
+    margin-bottom: 25px;
+}
+
+.map-label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #98745e;
+}
+
+.map-heading h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 5vw, 46px);
+    color: #65432f;
+    margin: 12px 0;
+}
+
+.map-heading p {
+    color: #806651;
+}
+
+/* IMAGE MAP */
+
+.image-map-container {
+    width: 100%;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.personal-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+}
+
+/* FOOTER */
+
+.map-note {
+    margin-top: 25px;
+    color: #98745e;
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media screen and (max-width: 768px) {
+
+    .interactive-map-section {
+        width: 96%;
+        padding: 15px 10px;
+        margin: 25px auto;
+    }
+
+    .map-heading h1 {
+        font-size: 28px;
+    }
+
+    .map-note {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+}
+
+
+.personal-map-section {
+    text-align: center;
+    padding: 40px 5%;
+}
+
+.personal-map {
+    display: block;
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    margin: 25px auto;
+    border-radius: 15px;
+}
+
+/* VIDEO GALLERY */
+
+.video-gallery {
+    text-align: center;
+    margin: 80px auto 50px;
+    padding: 20px;
+}
+
+.video-gallery h2 {
+    font-size: 28px;
+    color: #6b5140;
+    margin-bottom: 10px;
+}
+
+.video-gallery p {
+    color: #8b7767;
+    margin-bottom: 30px;
+}
+
+.video-container {
+    max-width: 750px;
+    margin: auto;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 20px;
+}
+
+.video-container video {
+    width: 100%;
+    display: block;
+    border-radius: 14px;
+}
