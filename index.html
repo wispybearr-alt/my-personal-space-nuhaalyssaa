@@ -12,72 +12,152 @@
     <link rel="stylesheet" href="popup.css">
     <link rel="stylesheet" href="style.css">
 
-   <section class="personal-map-section">
+    <!-- JOURNEY POPUP CSS -->
+    <style>
 
-    <map name="myPersonalMap">
+        .journey-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
 
-        <!-- Education -->
-        <area
-            shape="rect"
-            coords="286,212,477,266"
-            href="education.html"
-            alt="Education"
-            title="Education"
-        >
+            background: rgba(40, 27, 20, 0.58);
+            backdrop-filter: blur(7px);
 
-        <!-- Experience -->
-        <area
-            shape="rect"
-            coords="1160,190,1345,245"
-            href="experience.html"
-            alt="Experience"
-            title="Experience"
-        >
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
 
-        <!-- Gallery -->
-        <area
-            shape="rect"
-            coords="298,504,468,552"
-            href="gallery.html"
-            alt="Gallery"
-            title="Gallery"
-        >
+        .journey-overlay.active {
+            display: flex;
+        }
 
-        <!-- Contact -->
-        <area
-            shape="rect"
-            coords="1147,505,1307,555"
-            href="contact.html"
-            alt="Contact"
-            title="Contact"
-        >
+        .journey-popup {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            background: linear-gradient(
+                145deg,
+                #fffaf4,
+                #f0dfd0
+            );
 
-        <!-- About Me -->
-        <area
-            shape="rect"
-            coords="600,500,934,628"
-            href="biodata.html"
-            alt="About Me"
-            title="About Me"
-        >
+            padding: 44px 35px;
+            border-radius: 25px;
 
-    </map>
+            text-align: center;
+            color: #65452f;
 
-</section>
+            border: 1px solid #c9aa91;
+
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+
+            animation: journeyPopupAppear 0.35s ease;
+        }
+
+        @keyframes journeyPopupAppear {
+
+            from {
+                opacity: 0;
+                transform: translateY(22px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+        .journey-close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+
+            border: none;
+            background: transparent;
+
+            color: #76543e;
+            font-size: 30px;
+
+            cursor: pointer;
+        }
+
+        .journey-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .journey-subtitle {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #9b7960;
+        }
+
+        .journey-popup h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            font-weight: normal;
+            margin: 12px 0;
+        }
+
+        .journey-description {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #765b48;
+        }
+
+        .journey-explore-btn {
+            display: inline-block;
+
+            background: #76513a;
+            color: white;
+
+            padding: 13px 28px;
+            border-radius: 30px;
+
+            text-decoration: none;
+            font-size: 14px;
+
+            transition: 0.3s ease;
+        }
+
+        .journey-explore-btn:hover {
+            background: #a47c5d;
+            transform: translateY(-3px);
+        }
+
+        .image-map-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .personal-map {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 480px) {
+
+            .journey-popup {
+                padding: 40px 22px;
+            }
+
+            .journey-popup h2 {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
 
 </head>
 
+
 <body>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/image-map-resizer/1.0.10/js/imageMapResizer.min.js"></script>
-
-<script>
-    window.addEventListener("load", function () {
-        if (typeof imageMapResize === "function") {
-            imageMapResize();
-        }
-    });
-</script>
 
     <!-- GLASS HEADER -->
 
@@ -159,33 +239,68 @@
     </main>
 
 
-    <!-- INTERACTIVE IMAGE MAP -->
+    <
+<!-- INTERACTIVE IMAGE MAP -->
 
-    <section class="interactive-map-section">
+<section class="interactive-map-section">
 
-        <div class="map-heading">
+    <div class="map-heading">
+        <p class="map-label">DISCOVER MY WORLD</p>
+        <h2>Explore My Journey ♡</h2>
+        <p>Click on each section to discover more about me.</p>
+    </div>
 
-            <p class="map-label">
-                DISCOVER MY WORLD
-            </p>
+    <div class="image-map-container">
 
-            <h2>Explore My Journey ♡</h2>
+        <img
+            src="images/personal-map.png"
+            alt="Explore My Personal Journey"
+            class="personal-map"
+        >
 
-            <p>
-                Click on each section to discover more about me.
-            </p>
+        <!-- EDUCATION -->
+        <button class="map-hotspot education-hotspot"
+            data-section="education"
+            aria-label="Education"
+            title="Education">
+        </button>
 
-        </div>
+        <!-- EXPERIENCE -->
+        <button class="map-hotspot experience-hotspot"
+            data-section="experience"
+            aria-label="Experience"
+            title="Experience">
+        </button>
 
+        <!-- GALLERY -->
+        <button class="map-hotspot gallery-hotspot"
+            data-section="gallery"
+            aria-label="Gallery"
+            title="Gallery">
+        </button>
 
-        <div class="image-map-container">
+        <!-- CONTACT -->
+        <button class="map-hotspot contact-hotspot"
+            data-section="contact"
+            aria-label="Contact"
+            title="Contact">
+        </button>
 
-            <img
-                src="images/personal-map.png"
-                usemap="#myPersonalMap"
-                alt="Explore My Personal Journey"
-                class="personal-map"
-            >
+        <!-- ABOUT ME -->
+        <button class="map-hotspot about-hotspot"
+            data-section="about"
+            aria-label="About Me"
+            title="About Me">
+        </button>
+
+    </div>
+
+    <p class="map-note">
+        DREAM • LEARN • GROW • SHINE ♡
+    </p>
+
+</section>
+
 
             <map name="myPersonalMap">
 
@@ -195,9 +310,11 @@
                     shape="rect"
                     coords="280,205,490,270"
                     href="education.html"
+                    data-section="education"
                     alt="Education"
                     title="Explore My Education"
                 >
+
 
                 <!-- EXPERIENCE -->
 
@@ -205,9 +322,11 @@
                     shape="rect"
                     coords="1160,185,1360,270"
                     href="experience.html"
+                    data-section="experience"
                     alt="Experience"
                     title="Explore My Experience"
                 >
+
 
                 <!-- GALLERY -->
 
@@ -215,9 +334,11 @@
                     shape="rect"
                     coords="290,485,490,565"
                     href="gallery.html"
+                    data-section="gallery"
                     alt="Gallery"
                     title="Explore My Gallery"
                 >
+
 
                 <!-- CONTACT -->
 
@@ -225,9 +346,11 @@
                     shape="rect"
                     coords="1135,490,1330,570"
                     href="contact.html"
+                    data-section="contact"
                     alt="Contact"
                     title="Contact Me"
                 >
+
 
                 <!-- ABOUT ME -->
 
@@ -235,6 +358,7 @@
                     shape="rect"
                     coords="590,490,950,640"
                     href="biodata.html"
+                    data-section="about"
                     alt="About Me"
                     title="Get to Know Me"
                 >
@@ -251,10 +375,74 @@
     </section>
 
 
+    <!-- SECTION PREVIEW POPUP -->
+
+    <div
+        class="journey-overlay"
+        id="journeyOverlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="journeyTitle"
+        aria-hidden="true"
+    >
+
+        <div class="journey-popup">
+
+            <button
+                class="journey-close"
+                id="journeyClose"
+                type="button"
+                aria-label="Close popup">
+
+                &times;
+
+            </button>
+
+
+            <div class="journey-icon" id="journeyIcon">
+                ♡
+            </div>
+
+
+            <p class="journey-subtitle">
+                A LITTLE GLIMPSE OF MY WORLD
+            </p>
+
+
+            <h2 id="journeyTitle">
+                About Me
+            </h2>
+
+
+            <p
+                class="journey-description"
+                id="journeyDescription">
+
+                Welcome to my personal space.
+
+            </p>
+
+
+            <a
+                href="biodata.html"
+                class="journey-explore-btn"
+                id="journeyExplore">
+
+                Explore More →
+
+            </a>
+
+        </div>
+
+    </div>
+
+
     <!-- FOOTER -->
 
     <footer>
+
         <p>PERSONAL WEBSITE · IMD318 · 2026</p>
+
     </footer>
 
 
@@ -284,20 +472,26 @@
                 const clock = document.getElementById("digital-clock");
 
                 if (clock) {
+
                     clock.textContent =
                         hours + ":" + minutes + ":" + seconds + " " + ampm;
+
                 }
 
                 const date = document.getElementById("digital-date");
 
                 if (date) {
+
                     date.textContent = now.toLocaleDateString("en-MY", {
+
                         timeZone: "Asia/Kuala_Lumpur",
                         weekday: "long",
                         day: "numeric",
                         month: "long",
                         year: "numeric"
+
                     });
+
                 }
 
             }
@@ -311,10 +505,265 @@
     </script>
 
 
+    <!-- JOURNEY POPUP JAVASCRIPT -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const overlay =
+                document.getElementById("journeyOverlay");
+
+            const closeBtn =
+                document.getElementById("journeyClose");
+
+            const title =
+                document.getElementById("journeyTitle");
+
+            const description =
+                document.getElementById("journeyDescription");
+
+            const icon =
+                document.getElementById("journeyIcon");
+
+            const exploreBtn =
+                document.getElementById("journeyExplore");
+
+
+            // INFORMATION FOR EACH SECTION
+
+            const journeyData = {
+
+                education: {
+
+                    icon: "🎓",
+
+                    title: "My Education",
+
+                    description:
+                        "Education is an important part of my journey. Discover my academic background, learning experiences and achievements.",
+
+                    link: "education.html"
+
+                },
+
+
+                experience: {
+
+                    icon: "💼",
+
+                    title: "My Experience",
+
+                    description:
+                        "Every experience teaches me something new. Take a look at my activities, responsibilities and experiences.",
+
+                    link: "experience.html"
+
+                },
+
+
+                gallery: {
+
+                    icon: "📷",
+
+                    title: "My Gallery",
+
+                    description:
+                        "A collection of little moments, special memories and meaningful experiences that I would love to keep.",
+
+                    link: "gallery.html"
+
+                },
+
+
+                contact: {
+
+                    icon: "💌",
+
+                    title: "Contact Me",
+
+                    description:
+                        "I would love to connect with you! Find my contact information and ways to reach me here.",
+
+                    link: "contact.html"
+
+                },
+
+
+                about: {
+
+                    icon: "🤎",
+
+                    title: "About Me",
+
+                    description:
+                        "Hello! I'm Nuha Alyssa. Get to know me better, including my background, personality, interests and personal journey.",
+
+                    link: "biodata.html"
+
+                }
+
+            };
+
+
+            let lastFocusedElement = null;
+
+
+            // CLICK ON IMAGE MAP
+
+            document.querySelectorAll(
+                'map[name="myPersonalMap"] area[data-section]'
+            ).forEach(function (area) {
+
+                area.addEventListener("click", function (event) {
+
+                    event.preventDefault();
+
+                    const section = area.dataset.section;
+
+                    const data = journeyData[section];
+
+                    if (!data) return;
+
+                    lastFocusedElement = area;
+
+                    icon.textContent = data.icon;
+
+                    title.textContent = data.title;
+
+                    description.textContent = data.description;
+
+                    exploreBtn.href = data.link;
+
+                    overlay.classList.add("active");
+
+                    overlay.setAttribute("aria-hidden", "false");
+
+                    closeBtn.focus();
+
+                });
+
+            });
+
+
+            // CLOSE POPUP
+
+            function closeJourneyPopup() {
+
+                overlay.classList.remove("active");
+
+                overlay.setAttribute("aria-hidden", "true");
+
+                if (lastFocusedElement) {
+                    lastFocusedElement.focus();
+                }
+
+            }
+
+
+            closeBtn.addEventListener(
+                "click",
+                closeJourneyPopup
+            );
+
+
+            // CLICK OUTSIDE POPUP
+
+            overlay.addEventListener("click", function (event) {
+
+                if (event.target === overlay) {
+
+                    closeJourneyPopup();
+
+                }
+
+            });
+
+
+            // ESCAPE KEY
+
+            document.addEventListener("keydown", function (event) {
+
+                if (
+                    event.key === "Escape" &&
+                    overlay.classList.contains("active")
+                ) {
+
+                    closeJourneyPopup();
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+
+    <!-- IMAGE MAP RESIZER -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/image-map-resizer/1.0.10/js/imageMapResizer.min.js"></script>
+
+    <script>
+
+        window.addEventListener("load", function () {
+
+            if (typeof imageMapResize === "function") {
+
+                imageMapResize();
+
+            }
+
+        });
+
+    </script>
+
+
     <!-- OTHER JAVASCRIPT FILES -->
 
     <script src="popup.js"></script>
+
     <script src="music-player.js"></script>
 
+
+</body>
+<div id="top"></div>
+<!-- UP AND DOWN ANCHOR BUTTONS -->
+<div class="scroll-buttons">
+
+    <a href="#top" class="scroll-btn" title="Scroll to Top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </a>
+
+    <a href="#bottom" class="scroll-btn" title="Scroll to Bottom">
+        <i class="fa-solid fa-chevron-down"></i>
+    </a>
+
+</div>
+
+<section id="home">
+    <!-- Home content -->
+</section>
+
+<section id="about">
+    <!-- About Me content -->
+</section>
+
+<section id="education">
+    <!-- Education content -->
+</section>
+
+<section id="experience">
+    <!-- Experience content -->
+</section>
+
+<section id="gallery">
+    <!-- Gallery content -->
+</section>
+
+<section id="contact">
+    <!-- Contact content -->
+</section> 
+<div id="bottom"></div>
 </body>
 </html>

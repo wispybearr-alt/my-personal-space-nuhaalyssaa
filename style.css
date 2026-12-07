@@ -3569,3 +3569,125 @@ body.gallery-page {
     display: block;
     border-radius: 14px;
 }
+
+
+
+/* =====================================
+   PRECISE CLICKABLE IMAGE HOTSPOTS
+===================================== */
+
+.image-map-container {
+    position: relative;
+    width: 100%;
+    max-width: 1536px;
+    margin: 0 auto;
+    line-height: 0;
+}
+
+.personal-map {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.map-hotspot {
+    position: absolute;
+    display: block;
+
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+
+    cursor: pointer;
+    z-index: 5;
+    border-radius: 30px;
+}
+
+/* EDUCATION */
+.education-hotspot {
+    left: 18.75%;
+    top: 30.43%;
+    width: 12.37%;
+    height: 8.26%;
+}
+
+/* EXPERIENCE */
+.experience-hotspot {
+    left: 76.30%;
+    top: 27.40%;
+    width: 11.40%;
+    height: 8.26%;
+}
+
+/* GALLERY */
+.gallery-hotspot {
+    left: 19.80%;
+    top: 72.46%;
+    width: 10.94%;
+    height: 7.54%;
+}
+
+/* CONTACT */
+.contact-hotspot {
+    left: 74.60%;
+    top: 72.75%;
+    width: 10.68%;
+    height: 7.25%;
+}
+
+/* ABOUT ME */
+.about-hotspot {
+    left: 39.25%;
+    top: 72.90%;
+    width: 21.80%;
+    height: 17.80%;
+}
+
+/* HOVER EFFECT */
+.map-hotspot:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.map-hotspot:focus-visible {
+    outline: 3px solid #76513a;
+    outline-offset: 2px;
+}
+
+/* UP AND DOWN BUTTONS */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.scroll-buttons {
+    position: fixed;
+    left: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 9999;
+}
+
+.scroll-btn {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e9dcce;
+    color: #76513a;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 17px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.scroll-btn:hover {
+    background: #76513a;
+    color: white;
+    transform: scale(1.1);
+}
