@@ -12,20 +12,207 @@
     <link rel="stylesheet" href="popup.css">
     <link rel="stylesheet" href="style.css">
 
-    <!-- JOURNEY POPUP CSS -->
+    <!-- FONT AWESOME (SCROLL ICONS) -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- IMAGE MAP RESIZER -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/image-map-resizer/1.0.10/js/imageMapResizer.min.js"></script>
+
+
     <style>
+
+        /* =========================
+           GENERAL SETTINGS
+        ========================= */
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+
+        /* =========================
+           LEFT ANCHOR NAVIGATION
+        ========================= */
+
+        .anchor-list {
+            position: fixed;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3000;
+
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+
+            padding: 15px 10px;
+
+            background: rgba(255,250,245,0.92);
+            backdrop-filter: blur(12px);
+
+            border: 1px solid rgba(180,145,115,0.4);
+            border-radius: 30px;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        }
+
+        .anchor-list a {
+            position: relative;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 40px;
+            height: 40px;
+
+            border-radius: 50%;
+
+            background: #f1e4d9;
+            color: #76513a;
+
+            text-decoration: none;
+            font-size: 17px;
+
+            transition: 0.3s ease;
+        }
+
+        .anchor-list a:hover {
+            background: #76513a;
+            color: white;
+            transform: scale(1.12);
+        }
+
+        .anchor-list a::after {
+            content: attr(data-label);
+
+            position: absolute;
+            left: 52px;
+
+            background: #76513a;
+            color: white;
+
+            padding: 8px 14px;
+            border-radius: 20px;
+
+            font-size: 12px;
+            white-space: nowrap;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transition: 0.3s ease;
+        }
+
+        .anchor-list a:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+
+
+        /* =========================
+           SCROLL UP AND DOWN
+        ========================= */
+
+        .scroll-buttons {
+            position: fixed;
+            right: 22px;
+            bottom: 25px;
+
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+            z-index: 3000;
+        }
+
+        .scroll-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 45px;
+            height: 45px;
+
+            border-radius: 50%;
+
+            background: #76513a;
+            color: white;
+
+            text-decoration: none;
+            font-size: 18px;
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+
+            transition: 0.3s ease;
+        }
+
+        .scroll-btn:hover {
+            background: #a47c5d;
+            transform: translateY(-4px);
+        }
+
+
+        /* =========================
+           INTERACTIVE IMAGE MAP
+        ========================= */
+
+        .interactive-map-section {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .image-map-container {
+            position: relative;
+            width: 100%;
+            max-width: 1500px;
+            margin: auto;
+            line-height: 0;
+        }
+
+        .personal-map {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        /* Map area cursor */
+
+        .image-map-container area {
+            cursor: pointer;
+        }
+
+        .map-heading {
+            text-align: center;
+        }
+
+
+        /* =========================
+           JOURNEY PREVIEW POPUP
+        ========================= */
 
         .journey-overlay {
             display: none;
+
             position: fixed;
             inset: 0;
-            z-index: 9999;
 
-            background: rgba(40, 27, 20, 0.58);
+            z-index: 99999;
+
+            background: rgba(40,27,20,0.65);
             backdrop-filter: blur(7px);
 
             justify-content: center;
             align-items: center;
+
             padding: 20px;
         }
 
@@ -35,8 +222,10 @@
 
         .journey-popup {
             position: relative;
+
             width: 100%;
             max-width: 460px;
+
             background: linear-gradient(
                 145deg,
                 #fffaf4,
@@ -129,15 +318,48 @@
             transform: translateY(-3px);
         }
 
-        .image-map-container {
-            position: relative;
-            width: 100%;
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            scroll-margin-top: 30px;
         }
 
-        .personal-map {
-            display: block;
-            width: 100%;
-            height: auto;
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            .anchor-list {
+                left: 7px;
+                padding: 10px 6px;
+                gap: 9px;
+            }
+
+            .anchor-list a {
+                width: 32px;
+                height: 32px;
+                font-size: 14px;
+            }
+
+            .anchor-list a::after {
+                left: 42px;
+            }
+
+            .scroll-buttons {
+                right: 12px;
+                bottom: 15px;
+            }
+
+            .scroll-btn {
+                width: 38px;
+                height: 38px;
+            }
+
         }
 
         @media (max-width: 480px) {
@@ -157,49 +379,141 @@
 </head>
 
 
-<body>
+<body id="top">
 
-    <!-- GLASS HEADER -->
+
+    <!-- =========================
+         GLASS HEADER
+    ========================= -->
 
     <header class="site-header">
 
         <div class="site-brand">
+
             <h1>NUHA ALYSSA</h1>
+
             <p>MY PERSONAL SPACE</p>
+
         </div>
+
 
         <!-- DIGITAL CLOCK -->
 
         <div class="clock-box">
-            <div id="digital-clock">Loading...</div>
-            <div id="digital-date">Loading...</div>
+
+            <div id="digital-clock">
+                Loading...
+            </div>
+
+            <div id="digital-date">
+                Loading...
+            </div>
+
         </div>
 
     </header>
 
 
-    <!-- GLASS NAVIGATION -->
+
+    <!-- =========================
+         MAIN NAVIGATION
+    ========================= -->
 
     <div class="nav-container">
 
         <nav class="navbar">
 
-            <a href="index.html" class="active">Home</a>
-            <a href="biodata.html">Biodata</a>
-            <a href="education.html">Education</a>
-            <a href="experience.html">Experience</a>
-            <a href="family.html">Family</a>
-            <a href="gallery.html">Gallery</a>
-            <a href="contact.html">Contact</a>
+            <a href="index.html" class="active">
+                Home
+            </a>
+
+            <a href="biodata.html">
+                Biodata
+            </a>
+
+            <a href="education.html">
+                Education
+            </a>
+
+            <a href="experience.html">
+                Experience
+            </a>
+
+            <a href="family.html">
+                Family
+            </a>
+
+            <a href="gallery.html">
+                Gallery
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
 
         </nav>
 
     </div>
 
 
-    <!-- HOME CONTENT -->
 
-    <main class="main-content">
+    <!-- =========================
+         LEFT ANCHOR NAVIGATION
+    ========================= -->
+
+    <nav class="anchor-list" aria-label="Quick Navigation">
+
+        <a href="#home"
+           data-label="Home"
+           title="Home">
+            ⌂
+        </a>
+
+        <a href="#journey"
+           data-label="Explore My Journey"
+           title="Explore My Journey">
+            ♡
+        </a>
+
+        <a href="biodata.html"
+           data-label="About Me"
+           title="About Me">
+            👤
+        </a>
+
+        <a href="education.html"
+           data-label="Education"
+           title="Education">
+            🎓
+        </a>
+
+        <a href="experience.html"
+           data-label="Experience"
+           title="Experience">
+            💼
+        </a>
+
+        <a href="gallery.html"
+           data-label="Gallery"
+           title="Gallery">
+            📷
+        </a>
+
+        <a href="contact.html"
+           data-label="Contact"
+           title="Contact">
+            ✉
+        </a>
+
+    </nav>
+
+
+
+    <!-- =========================
+         HOME CONTENT
+    ========================= -->
+
+    <main class="main-content" id="home">
 
         <section class="glass-card home-card">
 
@@ -211,7 +525,9 @@
                 WELCOME TO MY PERSONAL SPACE
             </p>
 
-            <h2>Hello, I'm Nuha Alyssa.</h2>
+            <h2>
+                Hello, I'm Nuha Alyssa.
+            </h2>
 
             <p>
                 A little space, a little about me.
@@ -219,13 +535,20 @@
                 personal experiences and memorable moments.
             </p>
 
+
+            <!-- DISCOVER BUTTON -->
+
             <a href="biodata.html" class="discover-btn">
+
                 Discover More About Me
+
             </a>
+
 
             <!-- POPUP BUTTON -->
 
             <button
+                type="button"
                 class="popup-button"
                 data-popup-title="Nice to Meet You! 🤎"
                 data-popup-message="Let's get to know each other a little better. Discover more about me, my background and the person behind this little space.">
@@ -239,70 +562,52 @@
     </main>
 
 
-    <
-<!-- INTERACTIVE IMAGE MAP -->
 
-<section class="interactive-map-section">
+    <!-- =========================
+         INTERACTIVE IMAGE MAP
+    ========================= -->
 
-    <div class="map-heading">
-        <p class="map-label">DISCOVER MY WORLD</p>
-        <h2>Explore My Journey ♡</h2>
-        <p>Click on each section to discover more about me.</p>
-    </div>
-
-    <div class="image-map-container">
-
-        <img
-            src="images/personal-map.png"
-            alt="Explore My Personal Journey"
-            class="personal-map"
-        >
-
-        <!-- EDUCATION -->
-        <button class="map-hotspot education-hotspot"
-            data-section="education"
-            aria-label="Education"
-            title="Education">
-        </button>
-
-        <!-- EXPERIENCE -->
-        <button class="map-hotspot experience-hotspot"
-            data-section="experience"
-            aria-label="Experience"
-            title="Experience">
-        </button>
-
-        <!-- GALLERY -->
-        <button class="map-hotspot gallery-hotspot"
-            data-section="gallery"
-            aria-label="Gallery"
-            title="Gallery">
-        </button>
-
-        <!-- CONTACT -->
-        <button class="map-hotspot contact-hotspot"
-            data-section="contact"
-            aria-label="Contact"
-            title="Contact">
-        </button>
-
-        <!-- ABOUT ME -->
-        <button class="map-hotspot about-hotspot"
-            data-section="about"
-            aria-label="About Me"
-            title="About Me">
-        </button>
-
-    </div>
-
-    <p class="map-note">
-        DREAM • LEARN • GROW • SHINE ♡
-    </p>
-
-</section>
+    <section class="interactive-map-section" id="journey">
 
 
-            <map name="myPersonalMap">
+        <div class="map-heading">
+
+            <p class="map-label">
+                DISCOVER MY WORLD
+            </p>
+
+            <h2>
+                Explore My Journey ♡
+            </h2>
+
+            <p>
+                Click on each section to discover more about me.
+            </p>
+
+        </div>
+
+
+
+        <div class="image-map-container">
+
+
+            <!-- IMPORTANT:
+                 usemap connects the image to the map below.
+            -->
+
+            <img
+                src="images/personal-map.png"
+                alt="Explore My Personal Journey"
+                class="personal-map"
+                usemap="#myPersonalMap"
+                id="personalMapImage"
+            >
+
+
+            <!-- IMAGE MAP AREAS -->
+
+            <map name="myPersonalMap" id="myPersonalMap">
+
 
                 <!-- EDUCATION -->
 
@@ -368,14 +673,19 @@
         </div>
 
 
+
         <p class="map-note">
             DREAM • LEARN • GROW • SHINE ♡
         </p>
 
+
     </section>
 
 
-    <!-- SECTION PREVIEW POPUP -->
+
+    <!-- =========================
+         JOURNEY PREVIEW POPUP
+    ========================= -->
 
     <div
         class="journey-overlay"
@@ -388,6 +698,9 @@
 
         <div class="journey-popup">
 
+
+            <!-- CLOSE BUTTON -->
+
             <button
                 class="journey-close"
                 id="journeyClose"
@@ -399,9 +712,17 @@
             </button>
 
 
-            <div class="journey-icon" id="journeyIcon">
+
+            <!-- POPUP ICON -->
+
+            <div
+                class="journey-icon"
+                id="journeyIcon">
+
                 ♡
+
             </div>
+
 
 
             <p class="journey-subtitle">
@@ -409,10 +730,16 @@
             </p>
 
 
+
+            <!-- POPUP TITLE -->
+
             <h2 id="journeyTitle">
                 About Me
             </h2>
 
+
+
+            <!-- POPUP DESCRIPTION -->
 
             <p
                 class="journey-description"
@@ -423,6 +750,9 @@
             </p>
 
 
+
+            <!-- EXPLORE BUTTON -->
+
             <a
                 href="biodata.html"
                 class="journey-explore-btn"
@@ -432,25 +762,69 @@
 
             </a>
 
+
         </div>
 
     </div>
 
 
-    <!-- FOOTER -->
 
-    <footer>
+    <!-- =========================
+         FOOTER
+    ========================= -->
 
-        <p>PERSONAL WEBSITE · IMD318 · 2026</p>
+    <footer id="bottom">
+
+        <p>
+            PERSONAL WEBSITE · IMD318 · 2026
+        </p>
 
     </footer>
 
 
-    <!-- DIGITAL CLOCK JAVASCRIPT -->
+
+    <!-- =========================
+         SCROLL UP AND DOWN BUTTONS
+    ========================= -->
+
+    <div class="scroll-buttons">
+
+
+        <a
+            href="#top"
+            class="scroll-btn"
+            title="Scroll to Top"
+            aria-label="Scroll to Top">
+
+            <i class="fa-solid fa-chevron-up"></i>
+
+        </a>
+
+
+
+        <a
+            href="#bottom"
+            class="scroll-btn"
+            title="Scroll to Bottom"
+            aria-label="Scroll to Bottom">
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </a>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         DIGITAL CLOCK JAVASCRIPT
+    ========================= -->
 
     <script>
 
         document.addEventListener("DOMContentLoaded", function () {
+
 
             function updateClock() {
 
@@ -462,77 +836,102 @@
 
                 const ampm = hours >= 12 ? "PM" : "AM";
 
+
                 hours = hours % 12;
                 hours = hours === 0 ? 12 : hours;
+
 
                 hours = String(hours).padStart(2, "0");
                 minutes = String(minutes).padStart(2, "0");
                 seconds = String(seconds).padStart(2, "0");
 
-                const clock = document.getElementById("digital-clock");
+
+                const clock =
+                    document.getElementById("digital-clock");
+
 
                 if (clock) {
 
                     clock.textContent =
-                        hours + ":" + minutes + ":" + seconds + " " + ampm;
+                        hours + ":" +
+                        minutes + ":" +
+                        seconds + " " + ampm;
 
                 }
 
-                const date = document.getElementById("digital-date");
+
+                const date =
+                    document.getElementById("digital-date");
+
 
                 if (date) {
 
-                    date.textContent = now.toLocaleDateString("en-MY", {
+                    date.textContent =
+                        now.toLocaleDateString("en-MY", {
 
-                        timeZone: "Asia/Kuala_Lumpur",
-                        weekday: "long",
-                        day: "numeric",
-                        month: "long",
-                        year: "numeric"
+                            timeZone: "Asia/Kuala_Lumpur",
 
-                    });
+                            weekday: "long",
+                            day: "numeric",
+                            month: "long",
+                            year: "numeric"
+
+                        });
 
                 }
 
             }
 
+
             updateClock();
 
             setInterval(updateClock, 1000);
+
 
         });
 
     </script>
 
 
-    <!-- JOURNEY POPUP JAVASCRIPT -->
+
+    <!-- =========================
+         JOURNEY POPUP JAVASCRIPT
+    ========================= -->
 
     <script>
 
         document.addEventListener("DOMContentLoaded", function () {
 
+
             const overlay =
                 document.getElementById("journeyOverlay");
+
 
             const closeBtn =
                 document.getElementById("journeyClose");
 
+
             const title =
                 document.getElementById("journeyTitle");
+
 
             const description =
                 document.getElementById("journeyDescription");
 
+
             const icon =
                 document.getElementById("journeyIcon");
+
 
             const exploreBtn =
                 document.getElementById("journeyExplore");
 
 
-            // INFORMATION FOR EACH SECTION
+
+            /* INFORMATION FOR EACH SECTION */
 
             const journeyData = {
+
 
                 education: {
 
@@ -606,26 +1005,36 @@
             };
 
 
+
             let lastFocusedElement = null;
 
 
-            // CLICK ON IMAGE MAP
+
+            /* =========================
+               OPEN POPUP FROM IMAGE MAP
+            ========================= */
 
             document.querySelectorAll(
                 'map[name="myPersonalMap"] area[data-section]'
             ).forEach(function (area) {
 
+
                 area.addEventListener("click", function (event) {
 
+
                     event.preventDefault();
+
 
                     const section = area.dataset.section;
 
                     const data = journeyData[section];
 
+
                     if (!data) return;
 
+
                     lastFocusedElement = area;
+
 
                     icon.textContent = data.icon;
 
@@ -635,30 +1044,50 @@
 
                     exploreBtn.href = data.link;
 
+
                     overlay.classList.add("active");
 
-                    overlay.setAttribute("aria-hidden", "false");
+                    overlay.setAttribute(
+                        "aria-hidden",
+                        "false"
+                    );
+
 
                     closeBtn.focus();
+
 
                 });
 
             });
 
 
-            // CLOSE POPUP
+
+            /* =========================
+               CLOSE POPUP
+            ========================= */
 
             function closeJourneyPopup() {
 
+
                 overlay.classList.remove("active");
 
-                overlay.setAttribute("aria-hidden", "true");
+                overlay.setAttribute(
+                    "aria-hidden",
+                    "true"
+                );
 
-                if (lastFocusedElement) {
+
+                if (
+                    lastFocusedElement &&
+                    lastFocusedElement.isConnected
+                ) {
+
                     lastFocusedElement.focus();
+
                 }
 
             }
+
 
 
             closeBtn.addEventListener(
@@ -667,103 +1096,122 @@
             );
 
 
-            // CLICK OUTSIDE POPUP
 
-            overlay.addEventListener("click", function (event) {
+            /* =========================
+               CLICK OUTSIDE POPUP
+            ========================= */
 
-                if (event.target === overlay) {
+            overlay.addEventListener(
+                "click",
+                function (event) {
 
-                    closeJourneyPopup();
+                    if (event.target === overlay) {
 
-                }
+                        closeJourneyPopup();
 
-            });
-
-
-            // ESCAPE KEY
-
-            document.addEventListener("keydown", function (event) {
-
-                if (
-                    event.key === "Escape" &&
-                    overlay.classList.contains("active")
-                ) {
-
-                    closeJourneyPopup();
+                    }
 
                 }
+            );
 
-            });
+
+
+            /* =========================
+               ESCAPE KEY
+            ========================= */
+
+            document.addEventListener(
+                "keydown",
+                function (event) {
+
+
+                    if (
+                        event.key === "Escape" &&
+                        overlay.classList.contains("active")
+                    ) {
+
+                        closeJourneyPopup();
+
+                    }
+
+                }
+            );
+
 
         });
 
     </script>
 
 
-    <!-- IMAGE MAP RESIZER -->
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/image-map-resizer/1.0.10/js/imageMapResizer.min.js"></script>
+    <!-- =========================
+         RESPONSIVE IMAGE MAP
+    ========================= -->
 
     <script>
 
         window.addEventListener("load", function () {
 
-            if (typeof imageMapResize === "function") {
 
-                imageMapResize();
+            const mapImage =
+                document.getElementById("personalMapImage");
+
+
+            function resizePersonalMap() {
+
+                if (
+                    typeof imageMapResize === "function" &&
+                    mapImage &&
+                    mapImage.complete &&
+                    mapImage.naturalWidth > 0
+                ) {
+
+                    imageMapResize();
+
+                }
 
             }
+
+
+            if (mapImage) {
+
+                if (mapImage.complete) {
+
+                    resizePersonalMap();
+
+                } else {
+
+                    mapImage.addEventListener(
+                        "load",
+                        resizePersonalMap,
+                        { once: true }
+                    );
+
+                }
+
+            }
+
+
+            window.addEventListener(
+                "resize",
+                resizePersonalMap
+            );
+
 
         });
 
     </script>
 
 
-    <!-- OTHER JAVASCRIPT FILES -->
+
+    <!-- =========================
+         OTHER JAVASCRIPT FILES
+    ========================= -->
 
     <script src="popup.js"></script>
 
     <script src="music-player.js"></script>
 
 
-</body>
-<div id="top"></div>
-<!-- UP AND DOWN ANCHOR BUTTONS -->
-<div class="scroll-buttons">
-
-    <a href="#top" class="scroll-btn" title="Scroll to Top">
-        <i class="fa-solid fa-chevron-up"></i>
-    </a>
-
-    <a href="#bottom" class="scroll-btn" title="Scroll to Bottom">
-        <i class="fa-solid fa-chevron-down"></i>
-    </a>
-
-</div>
-
-<section id="home">
-    <!-- Home content -->
-</section>
-
-<section id="about">
-    <!-- About Me content -->
-</section>
-
-<section id="education">
-    <!-- Education content -->
-</section>
-
-<section id="experience">
-    <!-- Experience content -->
-</section>
-
-<section id="gallery">
-    <!-- Gallery content -->
-</section>
-
-<section id="contact">
-    <!-- Contact content -->
-</section> 
-<div id="bottom"></div>
 </body>
 </html>
