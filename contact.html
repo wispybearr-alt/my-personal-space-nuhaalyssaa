@@ -9,43 +9,44 @@
     <title>Contact | Nuha Alyssa</title>
 
     <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="popup.css">
+    <link rel="stylesheet" href="popup.css">
 </head>
 
+<body>
 
-<!-- GLASS HEADER -->
-<header class="site-header">
+    <!-- GLASS HEADER -->
+    <header class="site-header">
 
-    <div class="site-brand">
-        <h1>NUHA ALYSSA</h1>
-        <p>MY PERSONAL SPACE</p>
-    </div>
+        <div class="site-brand">
+            <h1>NUHA ALYSSA</h1>
+            <p>MY PERSONAL SPACE</p>
+        </div>
 
-    <!-- DIGITAL CLOCK -->
-    <div class="clock-box">
-        <div id="digital-clock">00:00:00 AM</div>
-        <div id="digital-date">Loading date...</div>
-    </div>
+        <!-- DIGITAL CLOCK -->
+        <div class="clock-box">
+            <div id="digital-clock">00:00:00 AM</div>
+            <div id="digital-date">Loading date...</div>
+        </div>
 
-</header>
+    </header>
 
-<!-- NAVIGATION -->
-<div class="nav-container">
-    <nav class="navbar">
 
-         <a href="index.html" class="active">Home</a>
+    <!-- NAVIGATION -->
+    <div class="nav-container">
+
+        <nav class="navbar">
+
+            <a href="index.html">Home</a>
             <a href="biodata.html">Biodata</a>
             <a href="education.html">Education</a>
             <a href="experience.html">Experience</a>
             <a href="family.html">Family</a>
             <a href="gallery.html">Gallery</a>
-            <a href="contact.html">Contact</a>
-	 
+            <a href="contact.html" class="active">Contact</a>
 
+        </nav>
 
-    </nav>
-</div>
-    </nav>
+    </div>
 
 
     <!-- CONTACT INTRODUCTION -->
@@ -87,7 +88,9 @@
                 <h3>Email Address</h3>
 
                 <p>
-                    wispybearr@gmail.com
+                    <a href="mailto:wispybearr@gmail.com">
+                        wispybearr@gmail.com
+                    </a>
                 </p>
 
             </div>
@@ -103,6 +106,22 @@
             </div>
 
 
+            <!-- UNIVERSITY -->
+            <div class="contact-detail">
+
+                <h3>University</h3>
+
+                <p>
+                    <a href="https://www.uitm.edu.my/en/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Universiti Teknologi MARA (UiTM) ↗
+                    </a>
+                </p>
+
+            </div>
+
+
             <!-- SOCIAL MEDIA -->
             <div class="contact-detail">
 
@@ -112,12 +131,11 @@
 
                     <!-- FACEBOOK -->
                     <a href="https://www.facebook.com/NuhaAlyssa"
-                       target="_blank">
+                       target="_blank"
+                       rel="noopener noreferrer">
 
                         <span class="social-icon">f</span>
-
                         <span>Facebook</span>
-
                         <span class="social-arrow">↗</span>
 
                     </a>
@@ -125,12 +143,11 @@
 
                     <!-- INSTAGRAM -->
                     <a href="https://www.instagram.com/nuhaalyssaa/"
-                       target="_blank">
+                       target="_blank"
+                       rel="noopener noreferrer">
 
                         <span class="social-icon">◎</span>
-
                         <span>Instagram</span>
-
                         <span class="social-arrow">↗</span>
 
                     </a>
@@ -138,12 +155,11 @@
 
                     <!-- TIKTOK -->
                     <a href="https://www.tiktok.com/@prvunaa"
-                       target="_blank">
+                       target="_blank"
+                       rel="noopener noreferrer">
 
                         <span class="social-icon">♪</span>
-
                         <span>TikTok</span>
-
                         <span class="social-arrow">↗</span>
 
                     </a>
@@ -178,7 +194,7 @@
             </p>
 
 
-            <form action="mailto:your-email@example.com"
+            <form action="mailto:wispybearr@gmail.com"
                   method="post"
                   enctype="text/plain">
 
@@ -241,47 +257,53 @@
     </footer>
 
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
 
-    function updateClock() {
+    <!-- DIGITAL CLOCK JAVASCRIPT -->
+    <script>
 
-        const now = new Date();
+        document.addEventListener("DOMContentLoaded", function () {
 
-        const clock = document.getElementById("digital-clock");
-        const date = document.getElementById("digital-date");
+            function updateClock() {
 
-        if (!clock || !date) {
-            console.error("Clock element not found!");
-            return;
-        }
+                const now = new Date();
 
-        clock.textContent = now.toLocaleTimeString("en-US", {
-            timeZone: "Asia/Kuala_Lumpur",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: true
+                const clock = document.getElementById("digital-clock");
+                const date = document.getElementById("digital-date");
+
+                if (!clock || !date) {
+                    console.error("Clock element not found!");
+                    return;
+                }
+
+                clock.textContent = now.toLocaleTimeString("en-US", {
+                    timeZone: "Asia/Kuala_Lumpur",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: true
+                });
+
+                date.textContent = now.toLocaleDateString("en-GB", {
+                    timeZone: "Asia/Kuala_Lumpur",
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                });
+
+            }
+
+            updateClock();
+            setInterval(updateClock, 1000);
+
         });
 
-        date.textContent = now.toLocaleDateString("en-GB", {
-            timeZone: "Asia/Kuala_Lumpur",
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-        });
-    }
+    </script>
 
-    updateClock();
-    setInterval(updateClock, 1000);
 
-});
-</script>
+    <!-- OTHER JAVASCRIPT FILES -->
+    <script src="popup.js"></script>
+    <script src="music-player.js"></script>
 
 </body>
-<script src="popup.js"></script>
-<script src="music-player.js"></script>
 </html>
-
-
