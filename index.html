@@ -6,11 +6,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Contact | Nuha Alyssa</title>
+    <title>Home | Nuha Alyssa</title>
 
-    <link rel="stylesheet" href="style.css">
+    <!-- CSS FILES -->
     <link rel="stylesheet" href="popup.css">
+    <link rel="stylesheet" href="style.css">
 
+    <!-- UPGRADED HOMEPAGE CSS -->
     <style>
 
         html {
@@ -18,44 +20,50 @@
             scroll-padding-top: 100px;
         }
 
-        /* ANCHOR LIST - LEFT SIDE */
+        /* =========================
+           LEFT LIST ANCHOR
+        ========================= */
 
         .anchor-list {
             position: fixed;
-            left: 20px;
+            left: 18px;
             top: 50%;
             transform: translateY(-50%);
-            z-index: 1000;
+            z-index: 2000;
 
             display: flex;
             flex-direction: column;
             gap: 12px;
 
-            padding: 18px 12px;
-            background: rgba(255, 250, 245, 0.88);
+            padding: 15px 10px;
+
+            background: rgba(255, 250, 245, 0.90);
             backdrop-filter: blur(12px);
 
-            border: 1px solid rgba(180, 145, 115, 0.35);
+            border: 1px solid rgba(180, 145, 115, 0.4);
             border-radius: 30px;
 
-            box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
         }
 
         .anchor-list a {
+            position: relative;
+
             display: flex;
             align-items: center;
             justify-content: center;
 
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
 
             border-radius: 50%;
-            text-decoration: none;
 
-            color: #76513a;
             background: #f1e4d9;
+            color: #76513a;
 
+            text-decoration: none;
             font-size: 17px;
+
             transition: 0.3s ease;
         }
 
@@ -65,22 +73,18 @@
             transform: scale(1.12);
         }
 
-        /* TOOLTIP */
-
-        .anchor-list a {
-            position: relative;
-        }
+        /* ANCHOR TOOLTIP */
 
         .anchor-list a::after {
             content: attr(data-label);
 
             position: absolute;
-            left: 50px;
+            left: 52px;
 
             background: #76513a;
             color: white;
 
-            padding: 7px 13px;
+            padding: 8px 14px;
             border-radius: 20px;
 
             font-size: 12px;
@@ -88,6 +92,7 @@
 
             opacity: 0;
             visibility: hidden;
+
             transition: 0.3s ease;
         }
 
@@ -96,7 +101,10 @@
             visibility: visible;
         }
 
-        /* UP AND DOWN BUTTONS */
+
+        /* =========================
+           UP AND DOWN BUTTONS
+        ========================= */
 
         .scroll-buttons {
             position: fixed;
@@ -107,25 +115,27 @@
             flex-direction: column;
             gap: 10px;
 
-            z-index: 1000;
+            z-index: 2000;
         }
 
         .scroll-btn {
-            width: 43px;
-            height: 43px;
-
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
+
+            width: 45px;
+            height: 45px;
 
             border-radius: 50%;
+
             background: #76513a;
             color: white;
 
             text-decoration: none;
-            font-size: 20px;
+            font-size: 21px;
 
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+
             transition: 0.3s ease;
         }
 
@@ -134,30 +144,181 @@
             transform: translateY(-4px);
         }
 
-        /* SECTION SPACING */
 
-        #top,
-        #introduction,
-        #contact-info,
-        #message-form,
-        #bottom {
-            scroll-margin-top: 100px;
+        /* =========================
+           JOURNEY POPUP
+        ========================= */
+
+        .journey-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+
+            background: rgba(40, 27, 20, 0.58);
+            backdrop-filter: blur(7px);
+
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
         }
 
-        /* RESPONSIVE */
+        .journey-overlay.active {
+            display: flex;
+        }
+
+        .journey-popup {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+
+            background: linear-gradient(
+                145deg,
+                #fffaf4,
+                #f0dfd0
+            );
+
+            padding: 44px 35px;
+            border-radius: 25px;
+
+            text-align: center;
+            color: #65452f;
+
+            border: 1px solid #c9aa91;
+
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+
+            animation: journeyPopupAppear 0.35s ease;
+        }
+
+        @keyframes journeyPopupAppear {
+
+            from {
+                opacity: 0;
+                transform: translateY(22px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+        .journey-close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+
+            border: none;
+            background: transparent;
+
+            color: #76543e;
+            font-size: 30px;
+
+            cursor: pointer;
+        }
+
+        .journey-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .journey-subtitle {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #9b7960;
+        }
+
+        .journey-popup h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            font-weight: normal;
+            margin: 12px 0;
+        }
+
+        .journey-description {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #765b48;
+        }
+
+        .journey-explore-btn {
+            display: inline-block;
+
+            background: #76513a;
+            color: white;
+
+            padding: 13px 28px;
+            border-radius: 30px;
+
+            text-decoration: none;
+            font-size: 14px;
+
+            transition: 0.3s ease;
+        }
+
+        .journey-explore-btn:hover {
+            background: #a47c5d;
+            transform: translateY(-3px);
+        }
+
+
+        /* =========================
+           IMAGE MAP
+        ========================= */
+
+        .image-map-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .personal-map {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .map-hotspot {
+            position: absolute;
+            z-index: 5;
+
+            border: none;
+            background: transparent;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+        }
+
+        .map-hotspot:hover {
+            background: rgba(255,255,255,0.15);
+            outline: 2px dashed rgba(118,81,58,0.7);
+            border-radius: 12px;
+        }
+
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================= */
 
         @media (max-width: 768px) {
 
             .anchor-list {
-                left: 8px;
-                padding: 10px 7px;
-                gap: 8px;
+                left: 7px;
+                padding: 10px 6px;
+                gap: 9px;
             }
 
             .anchor-list a {
                 width: 32px;
                 height: 32px;
                 font-size: 14px;
+            }
+
+            .anchor-list a::after {
+                left: 42px;
             }
 
             .scroll-buttons {
@@ -174,13 +335,12 @@
 
         @media (max-width: 480px) {
 
-            .anchor-list {
-                left: 5px;
+            .journey-popup {
+                padding: 40px 22px;
             }
 
-            .anchor-list a {
-                width: 29px;
-                height: 29px;
+            .journey-popup h2 {
+                font-size: 25px;
             }
 
         }
@@ -192,7 +352,10 @@
 
 <body id="top">
 
-    <!-- GLASS HEADER -->
+
+    <!-- =========================
+         GLASS HEADER
+    ========================= -->
 
     <header class="site-header">
 
@@ -204,299 +367,343 @@
         <!-- DIGITAL CLOCK -->
 
         <div class="clock-box">
-            <div id="digital-clock">00:00:00 AM</div>
-            <div id="digital-date">Loading date...</div>
+            <div id="digital-clock">Loading...</div>
+            <div id="digital-date">Loading...</div>
         </div>
 
     </header>
 
 
-    <!-- NAVIGATION -->
+
+    <!-- =========================
+         MAIN NAVIGATION
+    ========================= -->
 
     <div class="nav-container">
 
         <nav class="navbar">
 
-            <a href="index.html">Home</a>
+            <a href="index.html" class="active">Home</a>
             <a href="biodata.html">Biodata</a>
             <a href="education.html">Education</a>
             <a href="experience.html">Experience</a>
             <a href="family.html">Family</a>
             <a href="gallery.html">Gallery</a>
-            <a href="contact.html" class="active">Contact</a>
+            <a href="contact.html">Contact</a>
 
         </nav>
 
     </div>
 
 
-    <!-- LEFT ANCHOR LIST -->
 
-    <nav class="anchor-list" aria-label="Contact page sections">
+    <!-- =========================
+         LEFT LIST ANCHOR
+    ========================= -->
 
-        <a href="#top" data-label="Top" title="Go to Top">
+    <nav class="anchor-list" aria-label="Quick Navigation">
+
+        <a href="#home"
+           data-label="Home"
+           title="Home">
+
             ⌂
+
         </a>
 
-        <a href="#introduction" data-label="Introduction" title="Introduction">
+        <a href="#journey"
+           data-label="Explore My Journey"
+           title="Explore My Journey">
+
             ♡
+
         </a>
 
-        <a href="#contact-info" data-label="Contact Information" title="Contact Information">
+        <a href="biodata.html"
+           data-label="About Me"
+           title="About Me">
+
+            👤
+
+        </a>
+
+        <a href="education.html"
+           data-label="Education"
+           title="Education">
+
+            🎓
+
+        </a>
+
+        <a href="experience.html"
+           data-label="Experience"
+           title="Experience">
+
+            💼
+
+        </a>
+
+        <a href="gallery.html"
+           data-label="Gallery"
+           title="Gallery">
+
+            📷
+
+        </a>
+
+        <a href="contact.html"
+           data-label="Contact"
+           title="Contact">
+
             ✉
-        </a>
 
-        <a href="#message-form" data-label="Send Message" title="Send Message">
-            ☎
-        </a>
-
-        <a href="#bottom" data-label="Footer" title="Go to Footer">
-            ↓
         </a>
 
     </nav>
 
 
-    <!-- CONTACT INTRODUCTION -->
 
-    <section class="contact-hero" id="introduction">
+    <!-- =========================
+         HOME CONTENT
+    ========================= -->
 
-        <p class="contact-label">LET'S CONNECT</p>
+    <main class="main-content" id="home">
 
-        <h1>Get In Touch</h1>
+        <section class="glass-card home-card">
 
-        <p>
-            Thank you for visiting my personal website.
-            I am always happy to connect with new people.
-            Feel free to reach out through my social media
-            or send me a message.
+            <h1 class="home-title">
+                A little space, a little about me.
+            </h1>
+
+            <p class="small-heading">
+                WELCOME TO MY PERSONAL SPACE
+            </p>
+
+            <h2>Hello, I'm Nuha Alyssa.</h2>
+
+            <p>
+                A little space, a little about me.
+                This website is where I share my academic journey,
+                personal experiences and memorable moments.
+            </p>
+
+            <a href="biodata.html" class="discover-btn">
+                Discover More About Me
+            </a>
+
+            <!-- POPUP BUTTON -->
+
+            <button
+                class="popup-button"
+                data-popup-title="Nice to Meet You! 🤎"
+                data-popup-message="Let's get to know each other a little better. Discover more about me, my background and the person behind this little space.">
+
+                Meet Nuha Alyssa
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================
+         INTERACTIVE IMAGE MAP
+    ========================= -->
+
+    <section class="interactive-map-section" id="journey">
+
+        <div class="map-heading">
+
+            <p class="map-label">
+                DISCOVER MY WORLD
+            </p>
+
+            <h2>Explore My Journey ♡</h2>
+
+            <p>
+                Click on each section to discover more about me.
+            </p>
+
+        </div>
+
+
+        <div class="image-map-container">
+
+            <img
+                src="images/personal-map.png"
+                alt="Explore My Personal Journey"
+                class="personal-map"
+            >
+
+
+            <!-- EDUCATION -->
+
+            <button
+                type="button"
+                class="map-hotspot education-hotspot"
+                data-section="education"
+                aria-label="Education"
+                title="Education">
+            </button>
+
+
+            <!-- EXPERIENCE -->
+
+            <button
+                type="button"
+                class="map-hotspot experience-hotspot"
+                data-section="experience"
+                aria-label="Experience"
+                title="Experience">
+            </button>
+
+
+            <!-- GALLERY -->
+
+            <button
+                type="button"
+                class="map-hotspot gallery-hotspot"
+                data-section="gallery"
+                aria-label="Gallery"
+                title="Gallery">
+            </button>
+
+
+            <!-- CONTACT -->
+
+            <button
+                type="button"
+                class="map-hotspot contact-hotspot"
+                data-section="contact"
+                aria-label="Contact"
+                title="Contact">
+            </button>
+
+
+            <!-- ABOUT ME -->
+
+            <button
+                type="button"
+                class="map-hotspot about-hotspot"
+                data-section="about"
+                aria-label="About Me"
+                title="About Me">
+            </button>
+
+        </div>
+
+
+        <p class="map-note">
+            DREAM • LEARN • GROW • SHINE ♡
         </p>
 
     </section>
 
 
-    <!-- CONTACT CONTENT -->
 
-    <section class="contact-container">
+    <!-- =========================
+         JOURNEY PREVIEW POPUP
+    ========================= -->
+
+    <div
+        class="journey-overlay"
+        id="journeyOverlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="journeyTitle"
+        aria-hidden="true"
+    >
+
+        <div class="journey-popup">
+
+            <button
+                class="journey-close"
+                id="journeyClose"
+                type="button"
+                aria-label="Close popup">
+
+                &times;
+
+            </button>
 
 
-        <!-- LEFT SECTION -->
+            <div class="journey-icon" id="journeyIcon">
+                ♡
+            </div>
 
-        <div class="contact-info" id="contact-info">
 
-            <h2>Contact Information</h2>
-
-            <p class="contact-description">
-                I would love to hear from you!
-                Feel free to connect with me through
-                the following platforms.
+            <p class="journey-subtitle">
+                A LITTLE GLIMPSE OF MY WORLD
             </p>
 
 
-            <!-- EMAIL -->
-
-            <div class="contact-detail">
-
-                <h3>Email Address</h3>
-
-                <p>
-                    <a href="mailto:wispybearr@gmail.com">
-                        wispybearr@gmail.com
-                    </a>
-                </p>
-
-            </div>
+            <h2 id="journeyTitle">
+                About Me
+            </h2>
 
 
-            <!-- LOCATION -->
+            <p
+                class="journey-description"
+                id="journeyDescription">
 
-            <div class="contact-detail">
+                Welcome to my personal space.
 
-                <h3>Location</h3>
-
-                <p>Malaysia</p>
-
-            </div>
-
-
-            <!-- UNIVERSITY -->
-
-            <div class="contact-detail">
-
-                <h3>University</h3>
-
-                <p>
-                    <a href="https://www.uitm.edu.my/en/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-
-                        Universiti Teknologi MARA (UiTM) ↗
-
-                    </a>
-                </p>
-
-            </div>
-
-
-            <!-- SOCIAL MEDIA -->
-
-            <div class="contact-detail">
-
-                <h3>Connect With Me</h3>
-
-                <div class="social-links">
-
-                    <!-- FACEBOOK -->
-
-                    <a href="https://www.facebook.com/NuhaAlyssa"
-                       target="_blank"
-                       rel="noopener noreferrer">
-
-                        <span class="social-icon">f</span>
-                        <span>Facebook</span>
-                        <span class="social-arrow">↗</span>
-
-                    </a>
-
-
-                    <!-- INSTAGRAM -->
-
-                    <a href="https://www.instagram.com/nuhaalyssaa/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-
-                        <span class="social-icon">◎</span>
-                        <span>Instagram</span>
-                        <span class="social-arrow">↗</span>
-
-                    </a>
-
-
-                    <!-- TIKTOK -->
-
-                    <a href="https://www.tiktok.com/@prvunaa"
-                       target="_blank"
-                       rel="noopener noreferrer">
-
-                        <span class="social-icon">♪</span>
-                        <span>TikTok</span>
-                        <span class="social-arrow">↗</span>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- QUOTE -->
-
-            <div class="contact-note">
-
-                <p>
-                    "Every connection begins with
-                    a simple hello."
-                </p>
-
-            </div>
-
-        </div>
-
-
-
-        <!-- RIGHT SECTION -->
-
-        <div class="contact-form-box" id="message-form">
-
-            <h2>Send Me a Message</h2>
-
-            <p>
-                Have something to share?
-                Fill in the form below.
             </p>
 
 
-            <form action="mailto:wispybearr@gmail.com"
-                  method="post"
-                  enctype="text/plain">
+            <a
+                href="biodata.html"
+                class="journey-explore-btn"
+                id="journeyExplore">
 
+                Explore More →
 
-                <label for="name">Your Name</label>
-
-                <input type="text"
-                       id="name"
-                       name="Name"
-                       placeholder="Enter your name"
-                       required>
-
-
-                <label for="email">Your Email</label>
-
-                <input type="email"
-                       id="email"
-                       name="Email"
-                       placeholder="Enter your email"
-                       required>
-
-
-                <label for="subject">Subject</label>
-
-                <input type="text"
-                       id="subject"
-                       name="Subject"
-                       placeholder="Enter subject"
-                       required>
-
-
-                <label for="message">Message</label>
-
-                <textarea id="message"
-                          name="Message"
-                          rows="5"
-                          placeholder="Write your message here..."
-                          required></textarea>
-
-
-                <button type="submit">
-                    Send Message →
-                </button>
-
-            </form>
+            </a>
 
         </div>
 
-    </section>
+    </div>
 
 
 
-    <!-- FOOTER -->
+    <!-- =========================
+         FOOTER
+    ========================= -->
 
-    <footer class="contact-footer" id="bottom">
+    <footer id="bottom">
 
-        <p>© 2026 Nuha Alyssa. All Rights Reserved.</p>
-
-        <p>PERSONAL WEBSITE | IMD318</p>
+        <p>
+            PERSONAL WEBSITE · IMD318 · 2026
+        </p>
 
     </footer>
 
 
-    <!-- UP AND DOWN BUTTONS -->
+
+    <!-- =========================
+         UP AND DOWN BUTTONS
+    ========================= -->
 
     <div class="scroll-buttons">
 
-        <a href="#top"
-           class="scroll-btn"
-           title="Scroll to Top"
-           aria-label="Scroll to Top">
+        <a
+            href="#top"
+            class="scroll-btn"
+            title="Scroll to Top"
+            aria-label="Scroll to Top">
 
             ↑
 
         </a>
 
-        <a href="#bottom"
-           class="scroll-btn"
-           title="Scroll to Bottom"
-           aria-label="Scroll to Bottom">
+
+        <a
+            href="#bottom"
+            class="scroll-btn"
+            title="Scroll to Bottom"
+            aria-label="Scroll to Bottom">
 
             ↓
 
@@ -505,7 +712,10 @@
     </div>
 
 
-    <!-- DIGITAL CLOCK JAVASCRIPT -->
+
+    <!-- =========================
+         DIGITAL CLOCK JAVASCRIPT
+    ========================= -->
 
     <script>
 
@@ -515,34 +725,52 @@
 
                 const now = new Date();
 
-                const clock = document.getElementById("digital-clock");
-                const date = document.getElementById("digital-date");
+                let hours = now.getHours();
+                let minutes = now.getMinutes();
+                let seconds = now.getSeconds();
 
-                if (!clock || !date) return;
+                const ampm = hours >= 12 ? "PM" : "AM";
 
-                clock.textContent = now.toLocaleTimeString("en-US", {
+                hours = hours % 12;
+                hours = hours === 0 ? 12 : hours;
 
-                    timeZone: "Asia/Kuala_Lumpur",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    second: "2-digit",
-                    hour12: true
+                hours = String(hours).padStart(2, "0");
+                minutes = String(minutes).padStart(2, "0");
+                seconds = String(seconds).padStart(2, "0");
 
-                });
+                const clock =
+                    document.getElementById("digital-clock");
 
-                date.textContent = now.toLocaleDateString("en-GB", {
+                if (clock) {
 
-                    timeZone: "Asia/Kuala_Lumpur",
-                    weekday: "long",
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric"
+                    clock.textContent =
+                        hours + ":" + minutes + ":" +
+                        seconds + " " + ampm;
 
-                });
+                }
+
+                const date =
+                    document.getElementById("digital-date");
+
+                if (date) {
+
+                    date.textContent =
+                        now.toLocaleDateString("en-MY", {
+
+                            timeZone: "Asia/Kuala_Lumpur",
+                            weekday: "long",
+                            day: "numeric",
+                            month: "long",
+                            year: "numeric"
+
+                        });
+
+                }
 
             }
 
             updateClock();
+
             setInterval(updateClock, 1000);
 
         });
@@ -550,10 +778,216 @@
     </script>
 
 
-    <!-- OTHER JAVASCRIPT FILES -->
+
+    <!-- =========================
+         JOURNEY POPUP JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const overlay =
+                document.getElementById("journeyOverlay");
+
+            const closeBtn =
+                document.getElementById("journeyClose");
+
+            const title =
+                document.getElementById("journeyTitle");
+
+            const description =
+                document.getElementById("journeyDescription");
+
+            const icon =
+                document.getElementById("journeyIcon");
+
+            const exploreBtn =
+                document.getElementById("journeyExplore");
+
+
+            // INFORMATION FOR EACH SECTION
+
+            const journeyData = {
+
+                education: {
+
+                    icon: "🎓",
+
+                    title: "My Education",
+
+                    description:
+                        "Education is an important part of my journey. Discover my academic background, learning experiences and achievements.",
+
+                    link: "education.html"
+
+                },
+
+
+                experience: {
+
+                    icon: "💼",
+
+                    title: "My Experience",
+
+                    description:
+                        "Every experience teaches me something new. Take a look at my activities, responsibilities and experiences.",
+
+                    link: "experience.html"
+
+                },
+
+
+                gallery: {
+
+                    icon: "📷",
+
+                    title: "My Gallery",
+
+                    description:
+                        "A collection of little moments, special memories and meaningful experiences that I would love to keep.",
+
+                    link: "gallery.html"
+
+                },
+
+
+                contact: {
+
+                    icon: "💌",
+
+                    title: "Contact Me",
+
+                    description:
+                        "I would love to connect with you! Find my contact information and ways to reach me here.",
+
+                    link: "contact.html"
+
+                },
+
+
+                about: {
+
+                    icon: "🤎",
+
+                    title: "About Me",
+
+                    description:
+                        "Hello! I'm Nuha Alyssa. Get to know me better, including my background, personality, interests and personal journey.",
+
+                    link: "biodata.html"
+
+                }
+
+            };
+
+
+            let lastFocusedElement = null;
+
+
+            // OPEN POPUP FROM IMAGE HOTSPOTS
+
+            document.querySelectorAll(
+                ".map-hotspot[data-section]"
+            ).forEach(function (button) {
+
+                button.addEventListener("click", function () {
+
+                    const section = button.dataset.section;
+
+                    const data = journeyData[section];
+
+                    if (!data) return;
+
+                    lastFocusedElement = button;
+
+                    icon.textContent = data.icon;
+
+                    title.textContent = data.title;
+
+                    description.textContent = data.description;
+
+                    exploreBtn.href = data.link;
+
+                    overlay.classList.add("active");
+
+                    overlay.setAttribute("aria-hidden", "false");
+
+                    closeBtn.focus();
+
+                });
+
+            });
+
+
+            // CLOSE POPUP
+
+            function closeJourneyPopup() {
+
+                overlay.classList.remove("active");
+
+                overlay.setAttribute("aria-hidden", "true");
+
+                if (lastFocusedElement) {
+
+                    lastFocusedElement.focus();
+
+                }
+
+            }
+
+
+            closeBtn.addEventListener(
+                "click",
+                closeJourneyPopup
+            );
+
+
+            // CLICK OUTSIDE POPUP
+
+            overlay.addEventListener("click", function (event) {
+
+                if (event.target === overlay) {
+
+                    closeJourneyPopup();
+
+                }
+
+            });
+
+
+            // ESCAPE KEY
+
+            document.addEventListener("keydown", function (event) {
+
+                if (
+                    event.key === "Escape" &&
+                    overlay.classList.contains("active")
+                ) {
+
+                    closeJourneyPopup();
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+
+
+    <!-- =========================
+         OTHER JAVASCRIPT FILES
+    ========================= -->
 
     <script src="popup.js"></script>
+
     <script src="music-player.js"></script>
+
 
 </body>
 </html>
+
+
+  
